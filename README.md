@@ -11,7 +11,8 @@ A personal improving project, built for a backend PHP role. It is practice, not 
 | Symfony core (DI, events, voters, Doctrine N+1) | todo | |
 | SQL drills (EXPLAIN, indexes, keyset pagination, isolation) | todo | |
 | Dirty-code review and refactoring exercises | todo | |
-| Design patterns (SOLID, DRY, Singleton and its alternatives) | todo | |
+| OOP and SOLID (abstract vs interface, Template Method, dependency injection, a checkout refactored one principle at a time) | done | `app/oop/` |
+| Design patterns (Strategy, Factory, Adapter, Decorator, Observer, Repository) | todo | |
 
 ## Run
 `docker compose up -d`, then `docker compose exec php bash`. RabbitMQ UI: http://localhost:15672 (guest/guest). MySQL from a client: 127.0.0.1:3317 (root/root, database `lab`).
@@ -43,3 +44,8 @@ Scripts in `app/lab/`: `producer.php [n]` and `consumer.php [crashOnOrder]`.
 - `worker.php`: prefetch experiment. Two workers, one slow job: prefetch 4 leaves fast jobs stuck behind the slow one, prefetch 1 shares the work fairly.
 - `producer.php N transient`: non-persistent messages are lost on a broker restart; persistent ones in a durable queue survive.
 - `jobs_producer.php` / `jobs_consumer.php`: retry pattern. A failed job goes to `jobs.retry` (TTL 3 s, dead-letters back to `jobs`), the attempt count is a header, and after 3 retries the job is parked in `jobs.dead`.
+
+## OOP and SOLID (done, `app/oop/`)
+- `abstract_demo.php`, `broken_child.php`: an abstract class cannot be instantiated; a child that skips an abstract method is a fatal error.
+- `template_method.php`: the base class runs the shared steps and the child's `deliver()` runs inside; the service depends on an interface and receives the notifier from outside.
+- `solid/00_messy.php` vs `solid/01_solid.php`: one checkout, before and after. S (one job per class), O (new discount = new class), L (every gateway answers Paid, Pending or Failed), I (report can only read), D (fake gateway in tests). Run with `docker compose exec php php oop/solid/01_solid.php`.
