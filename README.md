@@ -37,3 +37,9 @@ Scripts in `app/lab/`: `producer.php [n]` and `consumer.php [crashOnOrder]`.
 - Run: `docker compose exec php php lab/producer.php 5`, then `docker compose exec php php lab/consumer.php 3` (dies before the ack on order 3), then `docker compose exec php php lab/consumer.php`.
 - Result seen: order 3 comes back with the REDELIVERED flag, orders 4 and 5 follow. Crash before ack = redelivery, no message lost. The same crash with auto-ack would lose order 3.
 - Next experiments: (1) switch to auto-ack and repeat the crash; (2) two consumers with prefetch 1 vs 10; (3) a fanout exchange with two queues; (4) idempotent consumer with a unique key in MySQL; (5) delayed retry with a TTL queue and a dead-letter exchange.
+
+## Lab 1b-1e (done): more RabbitMQ with plain php-amqplib (`app/lab/`)
+- `consumer_idem.php`: idempotent consumer. `message_id` + a MySQL table with a PRIMARY KEY, inside a transaction; a redelivered duplicate is skipped and acked.
+- `worker.php`: prefetch experiment. Two workers, one slow job: prefetch 4 leaves fast jobs stuck behind the slow one, prefetch 1 shares the work fairly.
+- `producer.php N transient`: non-persistent messages are lost on a broker restart; persistent ones in a durable queue survive.
+- `jobs_producer.php` / `jobs_consumer.php`: retry pattern. A failed job goes to `jobs.retry` (TTL 3 s, dead-letters back to `jobs`), the attempt count is a header, and after 3 retries the job is parked in `jobs.dead`.
