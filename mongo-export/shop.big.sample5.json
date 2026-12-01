@@ -1,0 +1,56 @@
+[{
+	"_id": {
+		"$oid": "6b0e90c76ae545cc48c8b419"
+	},
+	"userId": 0,
+	"status": "new",
+	"total": 1,
+	"createdAt": {
+		"$date": "2023-11-14T22:13:20Z"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b0e90c76ae545cc48c8b41a"
+	},
+	"userId": 1,
+	"status": "paid",
+	"total": 2,
+	"createdAt": {
+		"$date": "2023-11-14T22:14:20Z"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b0e90c76ae545cc48c8b41b"
+	},
+	"userId": 2,
+	"status": "shipped",
+	"total": 3,
+	"createdAt": {
+		"$date": "2023-11-14T22:15:20Z"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b0e90c76ae545cc48c8b41c"
+	},
+	"userId": 3,
+	"status": "cancelled",
+	"total": 4,
+	"createdAt": {
+		"$date": "2023-11-14T22:16:20Z"
+	}
+},
+{
+	"_id": {
+		"$oid": "6b0e90c76ae545cc48c8b41d"
+	},
+	"userId": 4,
+	"status": "new",
+	"total": 5,
+	"createdAt": {
+		"$date": "2023-11-14T22:17:20Z"
+	}
+}]
+

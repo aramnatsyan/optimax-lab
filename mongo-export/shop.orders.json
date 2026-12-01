@@ -1,0 +1,20 @@
+[{
+	"_id": {
+		"$oid": "6b0db8d2bd6f2efe54d75421"
+	},
+	"status": "paid",
+	"items": [
+		{
+			"name": "Ray-Ban",
+			"price": 150,
+			"qty": 2
+		},
+		{
+			"name": "Oakley",
+			"price": 120,
+			"qty": 2
+		}
+	],
+	"total": 540
+}]
+

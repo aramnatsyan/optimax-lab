@@ -1,0 +1,61 @@
+[{
+	"_id": {
+		"$oid": "6b0e978e6f62cfa64c0af1ae"
+	},
+	"name": "Ara",
+	"age": 34.0,
+	"city": "Yerevan",
+	"skills": [
+		"php",
+		"mysql"
+	]
+},
+{
+	"_id": {
+		"$oid": "6b0e978e6f62cfa64c0af1af"
+	},
+	"name": "Anna",
+	"age": 28.0,
+	"city": "Gyumri",
+	"skills": [
+		"js",
+		"react"
+	]
+},
+{
+	"_id": {
+		"$oid": "6b0e978e6f62cfa64c0af1b0"
+	},
+	"name": "Mary",
+	"age": 41.0,
+	"city": "Yerevan",
+	"skills": [
+		"php",
+		"redis",
+		"docker"
+	]
+},
+{
+	"_id": {
+		"$oid": "6b0e978e6f62cfa64c0af1b1"
+	},
+	"name": "Levon",
+	"age": 19.0,
+	"city": "Vanadzor",
+	"skills": [
+		"python"
+	]
+},
+{
+	"_id": {
+		"$oid": "6b0e9bfb6f62cfa64c0af1b2"
+	},
+	"name": "Davit",
+	"age": 30.0,
+	"address": {
+		"city": "Yerevan",
+		"street": "Mashtots 5",
+		"zip": "0010"
+	}
+}]
+
