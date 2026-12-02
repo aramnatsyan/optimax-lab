@@ -7,6 +7,9 @@
         "php": ">=8.2",
         "ext-ctype": "*",
         "ext-iconv": "*",
+        "doctrine/doctrine-bundle": "^2.19",
+        "doctrine/doctrine-migrations-bundle": "^3.7",
+        "doctrine/orm": "^3.8",
         "mongodb/mongodb": "^2.5",
         "php-amqplib/php-amqplib": "^3.7",
         "symfony/amqp-messenger": "7.4.*",
@@ -20,6 +23,7 @@
         "symfony/yaml": "7.4.*"
     },
     "require-dev": {
+        "phpunit/phpunit": "^12.5"
     },
     "config": {
         "allow-plugins": {
