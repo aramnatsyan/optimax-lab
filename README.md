@@ -7,9 +7,13 @@ A personal improving project, built for a backend PHP role. It is practice, not 
 |---|---|---|
 | RabbitMQ with plain php-amqplib (exchange, queue, ack, prefetch, durability, idempotency) | done | `app/lab/` |
 | Symfony Messenger over RabbitMQ (retry, failure transport) | done | `app/src/` |
-| MongoDB (modelling, indexes, aggregation) | todo | |
-| Symfony core (DI, events, voters, Doctrine N+1) | todo | |
-| SQL drills (EXPLAIN, indexes, keyset pagination, isolation) | todo | |
+| MongoDB (embed vs reference, indexes, explain) | done | `app/mongo/`, `mongo-export/` |
+| Doctrine: persist/flush, Unit of Work, N+1 vs join fetch | done | `app/src/Entity/`, `app/ddd/doctrine_demo.php` |
+| Symfony core (DI container, request lifecycle, voters) | studied, no code yet | |
+| MySQL indexes, composite indexes, EXPLAIN (1M-row table) | done | `app/mysql/` |
+| Redis: cache-aside with TTL | done | `app/redis/` |
+| DDD: value object, aggregate root, domain event | done | `app/ddd/order_aggregate.php`, `app/src/Domain/` |
+| PHPUnit unit tests for the domain model | done | `app/tests/` |
 | Dirty-code review and refactoring exercises | todo | |
 | OOP and SOLID (abstract vs interface, Template Method, dependency injection, a checkout refactored one principle at a time) | done | `app/oop/` |
 | Design patterns (Strategy, Factory, Adapter, Decorator, Observer, Repository) | todo | |
@@ -17,7 +21,6 @@ A personal improving project, built for a backend PHP role. It is practice, not 
 ## Run
 `docker compose up -d`, then `docker compose exec php bash`. RabbitMQ UI: http://localhost:15672 (guest/guest). MySQL from a client: 127.0.0.1:3317 (root/root, database `lab`).
 
-Honest line for the interview: "I built a small Symfony project to learn Messenger with RabbitMQ" - personal practice, not production.
 
 ## Lab 1 (done): Messenger + RabbitMQ
 - `php bin/console lab:send` dispatches 3 ChargePayment messages: ok-1, flaky-1 (fails twice), bad-1 (always fails).
@@ -26,11 +29,13 @@ Honest line for the interview: "I built a small Symfony project to learn Messeng
 - Explain aloud: message, handler, bus, transport, routing, retry_strategy, failure_transport, why the handler must be idempotent (at-least-once), what happens on worker crash (no ack, redelivery).
 - Try next: open the UI and watch queues `messages` and `failed`; kill the worker mid-message; dispatch the same paymentId twice and make the handler idempotent with a unique key in MySQL.
 
-## Lab 2 (todo): MongoDB
-Use mongodb/mongodb: insert orders with embedded lines, add a compound index, run explain, an aggregation by customer.
-
-## Lab 3 (todo): Symfony core
-A listener on kernel.request, a voter, autowired service with an interface, tagged services, Doctrine entity + N+1 in the profiler.
+## More labs (done)
+- **MongoDB** (`app/mongo/`): embedded vs referenced documents, indexes and `explain`. Sample data in `mongo-export/`.
+- **MySQL** (`app/mysql/explain_practice.sql`): 7 EXPLAIN exercises on a 1M-row table; composite index order, covering index, no function on an indexed column.
+- **Redis** (`app/redis/cache_aside.php`): cache-aside with a 10 s TTL, MISS about 1100 ms, HIT about 0.1 ms.
+- **DDD** (`app/ddd/order_aggregate.php`): `Money` value object, `Order` aggregate root that protects its rules, a domain event, a paid order refuses new lines.
+- **Doctrine** (`app/ddd/doctrine_demo.php`): persist does not write, flush does in one transaction; lazy loop gives 6 queries for 5 orders, join fetch gives 1.
+- **Tests**: `docker compose exec php vendor/bin/phpunit tests/Unit --testdox` runs 5 tests on the domain model.
 
 ## Lab 1a (done): plain RabbitMQ with php-amqplib (no Symfony)
 Scripts in `app/lab/`: `producer.php [n]` and `consumer.php [crashOnOrder]`.
